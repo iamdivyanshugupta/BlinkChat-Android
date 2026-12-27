@@ -40,7 +40,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     private var typingStopJob: Job? = null
     private var isTypingEmitted = false
 
-    private val socketManager = ChatSocketManager(
+    private val socketManager: ChatSocketManager = ChatSocketManager(
         onConnectionChanged = { status ->
             _uiState.update { it.copy(connectionStatus = status) }
         },
